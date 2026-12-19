@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Academy — AI Era Online School (2026+)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            abyss: '#0B1220',
+            cyber: {
+              cyan: '#00F0FF',
+              violet: '#8B5CF6',
+              emerald: '#10B981',
+              amber: '#F59E0B',
+              rose: '#F43F5E',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.25s ease-out forwards',
+            'slide-up': 'slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px) scale(0.98)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Core Futuristic Aesthetics */
+    body {
+      background-color: #070B14;
+      color: #E2E8F0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Cyberpunk Grid Overlay */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-panel {
+      background: rgba(13, 21, 38, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .subject-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(9, 14, 26, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 240, 255, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(0, 240, 255, 0.18), 0 0 0 1px rgba(0, 240, 255, 0.15);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Syntax Highlighting Colors */
+    .tok-kw { color: #C084FC; font-weight: 500; }   /* Keywords */
+    .tok-fn { color: #38BDF8; }                     /* Functions / Methods */
+    .tok-str { color: #34D399; }                    /* Strings */
+    .tok-num { color: #FBBF24; }                    /* Numbers */
+    .tok-cmt { color: #64748B; font-style: italic; }/* Comments */
+    .tok-type { color: #00F0FF; }                   /* Types / Classes */
+
+    /* Neon Progress Shimmer */
+    .xp-bar-fill {
+      background: linear-gradient(90deg, #00F0FF 0%, #8B5CF6 50%, #10B981 100%);
+      background-size: 200% 100%;
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Hide scrollbar for category tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Glow Text */
+    .text-glow-cyan {
+      text-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen cyber-grid selection:bg-cyan-500/30 selection:text-cyan-100">
+
+  <!-- Ambient Background Orbs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+    <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-violet-600/10 rounded-full blur-[130px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-emerald-500/8 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- ==========================================
+       STICKY TOP HEADER & STUDENT XP BAR
+       ========================================== -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+
+        <!-- Academy Branding -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-violet-500 to-emerald-400 p-[1.5px] shadow-lg shadow-cyan-500/20">
+              <div class="w-full h-full rounded-[10px] bg-obsidian flex items-center justify-center">
+                <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">AETHER <span class="text-cyan-400">ACADEMY</span></h1>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">2026+</span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-tight">AI Era Online School • 30 Future-World Subjects</p>
+            </div>
+          </div>
+
+          <!-- Mobile Dashboard Toggle -->
+          <button id="mobileDashBtn" onclick="toggleDashboard()" class="md:hidden px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-medium text-cyan-300 flex items-center gap-1.5">
+            <span id="mobileXpText">0 XP</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </button>
+        </div>
+
+        <!-- Instant Search Bar -->
+        <div class="relative flex-1 max-w-md w-full">
+          <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search 30 subjects (e.g., LLM, ROS2, Quantum, Rust)..."
+            class="w-full pl-10 pr-9 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Desktop Live Smartness XP Badge -->
+        <button onclick="toggleDashboard()" class="hidden md:flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-slate-900/85 border border-slate-700/80 hover:border-cyan-400/50 transition group">
+          <div class="text-right">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="headerRank" class="text-xs font-bold text-white group-hover:text-cyan-300 transition">Novice</span>
+            </div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <div class="w-20 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="headerXpBar" class="h-full xp-bar-fill rounded-full" style="width: 0%;"></div>
+              </div>
+              <span id="headerXpText" class="text-[11px] font-mono text-cyan-400 font-semibold">0 XP</span>
+            </div>
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-300">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN CONTENT WRAPPER
+       ========================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
+
+    <!-- Compact Hero Section -->
+    <section class="relative rounded-3xl glass-panel border border-slate-800/80 p-6 sm:p-8 mb-6 overflow-hidden">
+      <div class="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-cyan-500/8 via-violet-500/5 to-transparent pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-medium mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            Interactive Live Code Preview &amp; Smartness Upgrade Engine
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            Build the <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-violet-400 to-emerald-400 text-glow-cyan">Futuristic World</span> with AI, Robotics &amp; Code.
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-400 leading-relaxed">
+            Explore <strong class="text-slate-200">30 next-generation subjects</strong> crafted for the AI Era. Complete syllabus modules to boost your Smartness Meter, run interactive code simulations, and level up from <span class="text-cyan-300 font-medium">Novice</span> to <span class="text-emerald-300 font-medium">Singularity Scholar</span>.
+          </p>
+        </div>
+
+        <!-- Quick Stats Pills -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400 font-mono">30</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Subjects</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-violet-400 font-mono">120</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Modules</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-3.5 text-center">
+            <div id="heroCompletedCount" class="text-xl sm:text-2xl font-extrabold text-emerald-400 font-mono">0%</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Mastery</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SMARTNESS PROGRESS DASHBOARD (COLLAPSIBLE / ALWAYS ACCESSIBLE)
+         ========================================== -->
+    <section id="dashboardPanel" class="hidden mb-6 animate-slide-up">
+      <div class="rounded-3xl glass-panel border border-cyan-500/25 p-5 sm:p-6 shadow-2xl shadow-cyan-950/30">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+              </svg>
+              Smartness Progress Dashboard
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Track your XP, cognitive rank, and mastery across all 5 future-world pillars.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="resetProgress()" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-medium transition">
+              Reset Progress
+            </button>
+            <button onclick="toggleDashboard()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition">
+              Hide
+            </button>
+          </div>
+        </div>
+
+        <!-- Top Metrics Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4">
+            <div class="text-xs text-slate-400">Current Smartness Rank</div>
+            <div id="dashRank" class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400 mt-1">Novice</div>
+            <div id="dashNextRank" class="text-[11px] text-slate-500 mt-1">Next: Cyber Cadet (500 XP)</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4">
+            <div class="text-xs text-slate-400">Total Smartness XP</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="dashTotalXp" class="text-2xl font-extrabold text-emerald-400 font-mono">0</span>
+              <span id="dashMaxXp" class="text-xs text-slate-500 font-mono">/ 12,000 XP</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-2">
+              <div id="dashXpBar" class="h-full xp-bar-fill rounded-full" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4">
+            <div class="text-xs text-slate-400">Modules Completed</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="dashCompletedModules" class="text-2xl font-extrabold text-cyan-400 font-mono">0</span>
+              <span class="text-xs text-slate-500 font-mono">/ 120 modules</span>
+            </div>
+            <div id="dashCompletedSubjects" class="text-[11px] text-slate-500 mt-1">0 of 30 subjects fully mastered</div>
+          </div>
+        </div>
+
+        <!-- Category Progress Bars -->
+        <div id="categoryProgressGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CATEGORY FILTER TABS
+         ========================================== -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically by JS -->
+      </div>
+      <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-400 shrink-0">
+        <span id="resultsCount">Showing 30 of 30 subjects</span>
+        <button onclick="toggleDashboard()" class="text-cyan-400 hover:text-cyan-300 font-medium underline underline-offset-4">
+          Progress Dashboard
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         30 SUBJECTS GRID
+         ========================================== -->
+    <section id="subjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <!-- Populated dynamically by JS -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 rounded-3xl glass-panel border border-slate-800/80 mt-4">
+      <div class="w-12 h-12 rounded-2xl bg-slate-800/80 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+      </div>
+      <h3 class="text-base font-semibold text-white">No subjects match your search</h3>
+      <p class="text-sm text-slate-400 mt-1">Try searching for "AI", "ROS2", "Quantum", "Rust", or clear your filters.</p>
+      <button onclick="clearSearch(); setCategory('All');" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-sm font-medium transition">
+        Show All 30 Subjects
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+       INTERACTIVE SUBJECT DETAIL & LIVE CODE PREVIEW MODAL
+       ========================================== -->
+  <div id="subjectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/75 backdrop-blur-sm animate-fade-in">
+    <div class="relative w-full max-w-4xl max-h-[92vh] rounded-3xl bg-[#0B1220] border border-slate-700/80 shadow-2xl flex flex-col overflow-hidden animate-slide-up">
+
+      <!-- Modal Header -->
+      <div class="p-5 sm:p-6 border-b border-slate-800/80 bg-slate-900/60 flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modalCode" class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-mono text-[11px] font-semibold">SUB-01</span>
+            <span id="modalCategory" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border">Category</span>
+            <span id="modalDifficulty" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-800 text-slate-300">Level</span>
+            <span id="modalDuration" class="text-[11px] text-slate-400 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>6 Weeks</span>
+            </span>
+          </div>
+          <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Subject Title</h2>
+        </div>
+
+        <button onclick="closeModal()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition shrink-0" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Navigation Tabs -->
+      <div class="px-5 sm:px-6 pt-3 bg-slate-900/40 border-b border-slate-800/80 flex items-center gap-2 shrink-0">
+        <button id="tabOverviewBtn" onclick="switchModalTab('overview')" class="px-4 py-2.5 text-sm font-semibold border-b-2 transition">
+          Overview &amp; Syllabus
+        </button>
+        <button id="tabCodeBtn" onclick="switchModalTab('code')" class="px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          Live Code Preview
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6">
+
+        <!-- TAB 1: Overview & Interactive Syllabus -->
+        <div id="modalOverviewTab" class="space-y-6">
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Course Mission &amp; Description</h4>
+            <p id="modalDescription" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <!-- Subject XP Progress Card -->
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Smartness XP Reward</div>
+                <div id="modalXpSummary" class="text-base font-bold text-white font-mono">0 / 400 XP</div>
+              </div>
+            </div>
+            <div class="flex-1 sm:max-w-xs w-full">
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>Subject Mastery</span>
+                <span id="modalProgressPct" class="font-mono text-cyan-400">0%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="modalProgressBar" class="h-full xp-bar-fill rounded-full" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Syllabus Checklist -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Interactive Syllabus Checklist</h4>
+              <span class="text-xs text-cyan-400">Check modules to earn XP</span>
+            </div>
+            <div id="modalSyllabusList" class="space-y-2.5">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Live Code Preview & Simulated Sandbox -->
+        <div id="modalCodeTab" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="modalCodeLang" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-semibold">Python</span>
+              <span class="text-xs text-slate-400">Interactive Starter Sandbox</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="copyStarterCode()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span id="copyBtnText">Copy Code</span>
+              </button>
+              <button onclick="runCodePreview()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 hover:from-cyan-400 hover:to-violet-400 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 transition">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                Run Preview
+              </button>
+            </div>
+          </div>
+
+          <!-- Code Editor Window -->
+          <div class="rounded-2xl overflow-hidden border border-slate-700/80 bg-[#050810]">
+            <div class="px-4 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              <span id="modalFilename" class="ml-2 text-[11px] font-mono text-slate-400">main.py</span>
+            </div>
+            <pre class="p-4 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed text-slate-200"><code id="modalCodeBlock"></code></pre>
+          </div>
+
+          <!-- Simulated Console Output -->
+          <div class="rounded-2xl overflow-hidden border border-slate-800 bg-[#03060C]">
+            <div class="px-4 py-2 bg-slate-900/60 border-b border-slate-800/80 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Aether Sandbox Terminal
+              </span>
+              <span id="terminalStatus" class="text-[11px] font-mono text-slate-500">Idle — click Run Preview</span>
+            </div>
+            <div id="modalTerminalOutput" class="p-4 font-mono text-xs sm:text-sm text-emerald-300/90 whitespace-pre-wrap min-h-[110px]">Ready to simulate execution. Press "Run Preview" to see live output.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (No alert()) -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-[60] px-4 py-3 rounded-2xl bg-slate-900/95 border border-cyan-500/40 text-slate-100 text-sm shadow-2xl shadow-cyan-950/50 flex items-center gap-2.5 animate-slide-up">
+    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+    <span id="toastMsg">Notification</span>
+  </div>
+
+  <!-- ==========================================
+       APPLICATION LOGIC & 30 SUBJECTS DATABASE
+       ========================================== -->
+  <script>
+    // Rank progression tiers
+    const RANKS = [
+      { name: "Novice", minXp: 0 },
+      { name: "Cyber Cadet", minXp: 500 },
+      { name: "Neural Apprentice", minXp: 1500 },
+      { name: "Robotics Builder", minXp: 3500 },
+      { name: "AI Architect", minXp: 6500 },
+      { name: "Quantum Strategist", minXp: 9500 },
+      { name: "Singularity Scholar", minXp: 11500 }
+    ];
+
+    // Category Metadata & Neon Styling
+    const CATEGORY_META = {
+      "All": { label: "All 30", badgeClass: "bg-slate-800 text-slate-200 border-slate-700", barColor: "bg-cyan-400" },
+      "AI & ML": { label: "AI & ML", badgeClass: "bg-cyan-500/12 text-cyan-300 border-cyan-500/35", barColor: "bg-cyan-400" },
+      "Robotics": { label: "Robotics", badgeClass: "bg-violet-500/12 text-violet-300 border-violet-500/35", barColor: "bg-violet-400" },
+      "Future Tech": { label: "Future Tech", badgeClass: "bg-emerald-500/12 text-emerald-300 border-emerald-500/35", barColor: "bg-emerald-400" },
+      "Software Dev": { label: "Software Dev", badgeClass: "bg-amber-500/12 text-amber-300 border-amber-500/35", barColor: "bg-amber-400" },
+      "Smartness & Ethics": { label: "Smartness & Ethics", badgeClass: "bg-rose-500/12 text-rose-300 border-rose-500/35", barColor: "bg-rose-400" }
+    };
+
+    // Complete 30 Futuristic Subjects Database (6 per category)
+    const SUBJECTS = [
+      // === 1. AI & MACHINE LEARNING ===
+      {
+        id: 1, code: "AI-01", title: "Generative AI & LLMs", category: "AI & ML", difficulty: "Intermediate", duration: "6 Weeks", xp: 400, lang: "Python", file: "llm_pipeline.py",
+        desc: "Master transformer architectures, attention mechanisms, fine-tuning, and retrieval-augmented generation (RAG) to build next-gen AI assistants.",
+        modules: ["Transformer & Self-Attention Math", "Tokenization & Embeddings", "Fine-Tuning with LoRA/QLoRA", "RAG & Vector Memory Systems"],
+        codeSnippet: `# Aether AI — Minimal LLM Inference Pipeline\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\ndef generate_future(prompt: str):\n    tokenizer = AutoTokenizer.from_pretrained("aether/llm-core-v4")\n    inputs = tokenizer(prompt, return_tensors="pt")\n    tokens = len(inputs["input_ids"][0])\n    return f"Generated response ({tokens} prompt tokens) -> [Status: Optimal]"\n\nprint(generate_future("Design a solar-powered smart city grid."))`,
+        simOutput: `>>> Initializing Aether LLM Core v4 (INT4 Quantized)...\n>>> Tokenizing prompt: "Design a solar-powered smart city grid."\n>>> Prompt tokens: 8 | Attention heads active: 32\n>>> Output: Generated response (8 prompt tokens) -> [Status: Optimal]\n>>> Latency: 142ms | Confidence: 98.4%`
+      },
+      {
+        id: 2, code: "AI-02", title: "Neural Networks & Deep Learning", category: "AI & ML", difficulty: "Intermediate", duration: "7 Weeks", xp: 400, lang: "Python", file: "neural_net.py",
+        desc: "Build deep neural networks from scratch using backpropagation, activation functions, batch normalization, and GPU-accelerated PyTorch workflows.",
+        modules: ["Perceptrons & Activation Functions", "Backpropagation & Gradient Descent", "CNNs & Residual Networks", "Regularization & Hyperparameter Tuning"],
+        codeSnippet: `import torch\nimport torch.nn as nn\n\nclass AetherNet(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.net = nn.Sequential(\n            nn.Linear(128, 256),\n            nn.GELU(),\n            nn.Linear(256, 10)\n        )\n    def forward(self, x):\n        return self.net(x)\n\nmodel = AetherNet()\nprint("Parameters:", sum(p.numel() for p in model.parameters()))`,
+        simOutput: `>>> Building AetherNet on CUDA:0...\n>>> Layer 1: Linear(128 -> 256) + GELU\n>>> Layer 2: Linear(256 -> 10)\n>>> Parameters: 35594\n>>> Epoch 1/5 — loss: 0.412 | acc: 89.2%\n>>> Epoch 5/5 — loss: 0.084 | acc: 97.6%`
+      },
+      {
+        id: 3, code: "AI-03", title: "Computer Vision Systems", category: "AI & ML", difficulty: "Intermediate", duration: "6 Weeks", xp: 400, lang: "Python", file: "vision_detect.py",
+        desc: "Equip machines with real-time sight using object detection, semantic segmentation, 3D pose estimation, and spatial tracking.",
+        modules: ["Image Filtering & Feature Maps", "Real-Time Object Detection (YOLO)", "Semantic & Instance Segmentation", "3D Depth & Optical Flow"],
+        codeSnippet: `import cv2\n\ndef detect_objects(frame_id: int):\n    detections = [\n        {"label": "autonomous_drone", "conf": 0.96},\n        {"label": "charging_pad", "conf": 0.93}\n    ]\n    print(f"Frame #{frame_id}: {len(detections)} objects tracked.")\n    return detections\n\ndetect_objects(1042)`,
+        simOutput: `>>> Loading Vision Core v2.8 (60 FPS target)...\n>>> Frame #1042: 2 objects tracked.\n  - [0.96] autonomous_drone (bbox: 142, 88, 290, 210)\n  - [0.93] charging_pad (bbox: 410, 320, 580, 440)\n>>> Inference time: 11.4ms`
+      },
+      {
+        id: 4, code: "AI-04", title: "Natural Language Processing", category: "AI & ML", difficulty: "Beginner", duration: "5 Weeks", xp: 400, lang: "Python", file: "nlp_sentiment.py",
+        desc: "Teach computers to understand, translate, summarize, and analyze human languages at planetary scale with semantic embeddings.",
+        modules: ["Text Preprocessing & Subwords", "Word & Sentence Embeddings", "Named Entity Recognition", "Multilingual Translation Pipelines"],
+        codeSnippet: `def analyze_intent(text: str):\n    keywords = ["robotics", "ai", "future", "code"]\n    hits = [k for k in keywords if k in text.lower()]\n    return {"intent": "future_learning", "topics": hits}\n\nresult = analyze_intent("I want to learn AI and Robotics code.")\nprint(result)`,
+        simOutput: `>>> NLP Semantic Engine Ready.\n>>> Input: "I want to learn AI and Robotics code."\n>>> Output: {'intent': 'future_learning', 'topics': ['robotics', 'ai', 'code']}\n>>> Sentiment Score: +0.92 (Highly Inspired)`
+      },
+      {
+        id: 5, code: "AI-05", title: "Autonomous Agent Design", category: "AI & ML", difficulty: "Advanced", duration: "6 Weeks", xp: 400, lang: "Python", file: "agent_loop.py",
+        desc: "Design goal-driven AI agents capable of planning, tool calling, memory persistence, and multi-agent collaboration.",
+        modules: ["ReAct & Planning Architectures", "Tool Calling & API Execution", "Long-Term Episodic Memory", "Multi-Agent Orchestration"],
+        codeSnippet: `class AutonomousAgent:\n    def __init__(self, name: str):\n        self.name = name\n\n    def execute(self, goal: str):\n        print(f"[{self.name}] Planning steps for: {goal}")\n        return "Goal achieved via 3 autonomous tool calls."\n\nagent = AutonomousAgent("Atlas-01")\nprint(agent.execute("Optimize city traffic lights"))`,
+        simOutput: `>>> [Atlas-01] Planning steps for: Optimize city traffic lights\n>>> Step 1: Query live sensor grid -> OK\n>>> Step 2: Run flow simulation -> Congestion -28%\n>>> Step 3: Push signal timing update -> OK\n>>> Result: Goal achieved via 3 autonomous tool calls.`
+      },
+      {
+        id: 6, code: "AI-06", title: "AI Prompt & Context Engineering", category: "AI & ML", difficulty: "Beginner", duration: "4 Weeks", xp: 400, lang: "JSON", file: "context_schema.json",
+        desc: "Master structured prompting, chain-of-thought reasoning, context window optimization, and automated evaluation harnesses.",
+        modules: ["System Prompt Architecture", "Few-Shot & Chain-of-Thought", "Structured JSON Outputs", "Prompt Evals & Safety Guardrails"],
+        codeSnippet: `{\n  "role": "system",\n  "objective": "Design sustainable architecture",\n  "constraints": [\n    "net-zero energy",\n    "modular robotics assembly"\n  ],\n  "output_format": "structured_blueprint_v2"\n}`,
+        simOutput: `>>> Validating Context Schema...\n>>> Token budget used: 42 / 128,000 tokens\n>>> Constraint check: 2/2 satisfied\n>>> Schema Status: VALID (Ready for AI orchestration)`
+      },
+
+      // === 2. ROBOTICS & CYBERNETICS ===
+      {
+        id: 7, code: "ROB-01", title: "Humanoid Robotics Fundamentals", category: "Robotics", difficulty: "Intermediate", duration: "8 Weeks", xp: 400, lang: "C++", file: "bipedal_balance.cpp",
+        desc: "Learn inverse kinematics, bipedal balance control, actuator torque management, and whole-body motion planning for humanoid robots.",
+        modules: ["Rigid Body Dynamics & Joints", "Inverse Kinematics Solvers", "Zero-Moment Point (ZMP) Balance", "Actuator Control & Torque Loops"],
+        codeSnippet: `#include <iostream>\n\nint main() {\n    double targetAngle = 15.4;\n    double torqueNm = 42.8;\n    std::cout << "Knee actuator set to " << targetAngle\n              << " deg | Torque: " << torqueNm << " Nm\\n";\n    return 0;\n}`,
+        simOutput: `>>> Compiling bipedal_balance.cpp (g++ -O3)...\n>>> IMU calibration: pitch=0.02 deg, roll=-0.01 deg\n>>> Knee actuator set to 15.4 deg | Torque: 42.8 Nm\n>>> Balance status: STABLE`
+      },
+      {
+        id: 8, code: "ROB-02", title: "Autonomous Drones & Swarm Tech", category: "Robotics", difficulty: "Intermediate", duration: "6 Weeks", xp: 400, lang: "Python", file: "swarm_sync.py",
+        desc: "Coordinate fleets of autonomous UAVs using decentralized consensus, flocking algorithms, collision avoidance, and mesh networking.",
+        modules: ["Flight Dynamics & PID Control", "Boids & Flocking Algorithms", "Obstacle Avoidance & Pathing", "Decentralized Swarm Mesh"],
+        codeSnippet: `drones = ["UAV-1", "UAV-2", "UAV-3", "UAV-4"]\nformation = "HEX_GRID"\n\nfor i, d in enumerate(drones):\n    print(f"Syncing {d} -> alt={30 + i*2}m | mode={formation}")`,
+        simOutput: `>>> Swarm Telemetry Link Established (4 nodes)\n>>> Syncing UAV-1 -> alt=30m | mode=HEX_GRID\n>>> Syncing UAV-2 -> alt=32m | mode=HEX_GRID\n>>> Syncing UAV-3 -> alt=34m | mode=HEX_GRID\n>>> Syncing UAV-4 -> alt=36m | mode=HEX_GRID\n>>> Inter-drone spacing locked at 4.0m.`
+      },
+      {
+        id: 9, code: "ROB-03", title: "ROS2 & Robot Simulation", category: "Robotics", difficulty: "Intermediate", duration: "7 Weeks", xp: 400, lang: "Python", file: "ros2_node.py",
+        desc: "Build modular robotics software with ROS2 nodes, topics, services, DDS middleware, and photorealistic digital physics simulators.",
+        modules: ["ROS2 Nodes, Topics & Services", "URDF & Robot Modeling", "Gazebo / Isaac Sim Physics", "Nav2 Autonomous Navigation"],
+        codeSnippet: `def publish_velocity(linear_x: float, angular_z: float):\n    msg = {"linear": linear_x, "angular": angular_z}\n    print(f"[ROS2 /cmd_vel] Published -> {msg}")\n\npublish_velocity(1.25, 0.08)`,
+        simOutput: `>>> Initializing ROS2 Humble Node: /aether_pilot\n>>> DDS Discovery complete (3 subscribers)\n>>> [ROS2 /cmd_vel] Published -> {'linear': 1.25, 'angular': 0.08}\n>>> Simulation step rate: 100 Hz`
+      },
+      {
+        id: 10, code: "ROB-04", title: "Sensor Fusion & LiDAR", category: "Robotics", difficulty: "Advanced", duration: "6 Weeks", xp: 400, lang: "Python", file: "kalman_fusion.py",
+        desc: "Combine IMU, GPS, stereo cameras, and 3D LiDAR point clouds using Extended Kalman Filters for ultra-reliable localization.",
+        modules: ["LiDAR Point Cloud Processing", "IMU Drift & Noise Modeling", "Kalman & Particle Filters", "SLAM Mapping Foundations"],
+        codeSnippet: `def fuse_pose(lidar_x: float, imu_x: float, weight: float = 0.7):\n    fused = weight * lidar_x + (1 - weight) * imu_x\n    return round(fused, 3)\n\nprint("Fused X Position (m):", fuse_pose(12.42, 12.18))`,
+        simOutput: `>>> Sensor Stream Active: LiDAR (20Hz) + IMU (200Hz)\n>>> Covariance converged: 0.008 m^2\n>>> Fused X Position (m): 12.348\n>>> Localization Error: < 1.2 cm`
+      },
+      {
+        id: 11, code: "ROB-05", title: "Soft Robotics & Bionics", category: "Robotics", difficulty: "Intermediate", duration: "5 Weeks", xp: 400, lang: "Python", file: "soft_actuator.py",
+        desc: "Explore compliant pneumatic actuators, biomimetic grippers, artificial muscles, and adaptive human-safe robotic prosthetics.",
+        modules: ["Biomimetic Material Science", "Pneumatic & Tendon Actuators", "Flexible Tactile Sensors", "Neural Prosthetic Interfaces"],
+        codeSnippet: `def inflate_gripper(pressure_kpa: int):\n    grip_force = round(pressure_kpa * 0.18, 2)\n    return f"Pressure: {pressure_kpa} kPa -> Grip Force: {grip_force} N"\n\nprint(inflate_gripper(65))`,
+        simOutput: `>>> Soft Actuator Valve Check: OK\n>>> Pressure: 65 kPa -> Grip Force: 11.7 N\n>>> Tactile feedback: Fragile object safely secured.`
+      },
+      {
+        id: 12, code: "ROB-06", title: "Space & Mars Rover Engineering", category: "Robotics", difficulty: "Advanced", duration: "8 Weeks", xp: 400, lang: "C++", file: "rover_autonav.cpp",
+        desc: "Engineer radiation-hardened systems, thermal control, deep-space delay-tolerant telemetry, and autonomous planetary terrain traversal.",
+        modules: ["Orbital & Planetary Constraints", "Solar & RTG Power Budgeting", "Hazard Avoidance on Regolith", "Deep-Space Telemetry Protocols"],
+        codeSnippet: `#include <iostream>\n\nint main() {\n    double batteryPct = 88.5;\n    std::cout << "[Mars Rover Ares-7] Sol 142 | Battery: "\n              << batteryPct << "% | Path: CLEAR\\n";\n    return 0;\n}`,
+        simOutput: `>>> Deep Space Network Link: Delay 14m 22s\n>>> [Mars Rover Ares-7] Sol 142 | Battery: 88.5% | Path: CLEAR\n>>> Hazard camera scan: No craters within 18m.`
+      },
+
+      // === 3. FUTURE TECH & INFRASTRUCTURE ===
+      {
+        id: 13, code: "TEC-01", title: "Quantum Computing Basics", category: "Future Tech", difficulty: "Advanced", duration: "7 Weeks", xp: 400, lang: "Python", file: "quantum_bell.py",
+        desc: "Understand qubits, superposition, entanglement, quantum gates, and hybrid quantum-classical algorithms shaping post-silicon computing.",
+        modules: ["Qubits & Bloch Sphere Intuition", "Superposition & Entanglement", "Quantum Gates & Circuits", "Shor's & Grover's Algorithms"],
+        codeSnippet: `# Simulated Bell State Entanglement\ndef measure_bell_state(shots=1000):\n    return {"00": shots // 2, "11": shots // 2}\n\nprint("Measurement counts:", measure_bell_state(1024))`,
+        simOutput: `>>> Preparing 2-qubit circuit: H(q0) -> CNOT(q0, q1)\n>>> Running 1024 shots on Aether Q-Sim...\n>>> Measurement counts: {'00': 512, '11': 512}\n>>> Entanglement fidelity: 99.9%`
+      },
+      {
+        id: 14, code: "TEC-02", title: "Edge Computing & IoT Grids", category: "Future Tech", difficulty: "Beginner", duration: "5 Weeks", xp: 400, lang: "Python", file: "edge_mqtt.py",
+        desc: "Deploy ultra-low-latency AI inference directly on microcontrollers, wearables, and distributed smart-home / industrial IoT meshes.",
+        modules: ["Microcontrollers & TinyML", "MQTT & CoAP Messaging", "Edge-to-Cloud Orchestration", "Battery & Thermal Optimization"],
+        codeSnippet: `payload = {"node": "sensor-09", "temp_c": 24.3, "ai_alert": False}\nprint(f"[EDGE->CLOUD] Publishing telemetry: {payload}")`,
+        simOutput: `>>> Edge Device Awake (Power draw: 42mW)\n>>> [EDGE->CLOUD] Publishing telemetry: {'node': 'sensor-09', 'temp_c': 24.3, 'ai_alert': False}\n>>> Broker ACK received in 9ms.`
+      },
+      {
+        id: 15, code: "TEC-03", title: "Smart Cities & Digital Twins", category: "Future Tech", difficulty: "Intermediate", duration: "6 Weeks", xp: 400, lang: "JavaScript", file: "digital_twin.js",
+        desc: "Construct real-time 3D digital replicas of urban energy grids, transit corridors, and climate systems for predictive city planning.",
+        modules: ["Urban Telemetry Architecture", "3D Geospatial Modeling", "Traffic & Energy Simulations", "Resilient Infrastructure Design"],
+        codeSnippet: `const cityTwin = {\n  district: "Neo-Dhaka Sector 4",\n  solarSurplusMW: 48.2,\n  evLoadPct: 62\n};\nconsole.log("Digital Twin Sync:", cityTwin);`,
+        simOutput: `>>> Streaming live urban telemetry...\n>>> Digital Twin Sync: { district: 'Neo-Dhaka Sector 4', solarSurplusMW: 48.2, evLoadPct: 62 }\n>>> Prediction: Zero grid strain for next 12 hours.`
+      },
+      {
+        id: 16, code: "TEC-04", title: "Brain-Computer Interfaces (BCI)", category: "Future Tech", difficulty: "Advanced", duration: "6 Weeks", xp: 400, lang: "Python", file: "eeg_decoder.py",
+        desc: "Study EEG signal processing, neural decoding models, assistive neuro-interfaces, and ethical standards for cognitive hardware.",
+        modules: ["Neurobiology & EEG Signals", "Noise Filtering & FFT Bands", "Motor Imagery Decoding", "Neuro-Ethics & Privacy"],
+        codeSnippet: `bands = {"alpha": 0.42, "beta": 0.78, "gamma": 0.31}\nfocus_state = "HIGH_FOCUS" if bands["beta"] > 0.65 else "CALM"\nprint(f"Decoded BCI State: {focus_state} | Bands: {bands}")`,
+        simOutput: `>>> EEG Sampling Rate: 256 Hz | Artifacts removed\n>>> Decoded BCI State: HIGH_FOCUS | Bands: {'alpha': 0.42, 'beta': 0.78, 'gamma': 0.31}\n>>> Adaptive UI mode switched to Deep Work.`
+      },
+      {
+        id: 17, code: "TEC-05", title: "Green Energy & Fusion Tech", category: "Future Tech", difficulty: "Intermediate", duration: "5 Weeks", xp: 400, lang: "Python", file: "grid_balance.py",
+        desc: "Explore perovskite solar, solid-state batteries, AI-balanced renewable microgrids, and magnetic confinement fusion engineering.",
+        modules: ["Next-Gen Solar & Wind Systems", "Solid-State Battery Storage", "AI Microgrid Load Balancing", "Tokamak & Fusion Basics"],
+        codeSnippet: `solar_mw, demand_mw = 120, 95\nsurplus = solar_mw - demand_mw\nprint(f"Routing {surplus} MW surplus to solid-state storage.")`,
+        simOutput: `>>> Clean Energy Dispatch Controller Online\n>>> Solar Output: 120 MW | City Demand: 95 MW\n>>> Routing 25 MW surplus to solid-state storage.\n>>> Carbon Intensity: 0 gCO2/kWh`
+      },
+      {
+        id: 18, code: "TEC-06", title: "Extended Reality (XR/Spatial Web)", category: "Future Tech", difficulty: "Beginner", duration: "6 Weeks", xp: 400, lang: "JavaScript", file: "spatial_scene.js",
+        desc: "Create immersive AR/VR learning spaces, spatial computing interfaces, and lightweight WebXR 3D experiences that run anywhere.",
+        modules: ["Spatial UI & Ergonomics", "3D Scene Graphs & Shaders", "Hand & Gaze Tracking", "WebXR Performance Optimization"],
+        codeSnippet: `const xrAnchor = { x: 0.0, y: 1.5, z: -2.0, label: "Holo-Lab" };\nconsole.log(\`Placed spatial panel "\${xrAnchor.label}" at z=\${xrAnchor.z}m\`);`,
+        simOutput: `>>> WebXR Session Initialized (90Hz Stereo)\n>>> Placed spatial panel "Holo-Lab" at z=-2m\n>>> Hand-tracking skeleton locked.`
+      },
+
+      // === 4. SOFTWARE ENGINEERING ===
+      {
+        id: 19, code: "SWE-01", title: "Full-Stack AI Web Apps", category: "Software Dev", difficulty: "Beginner", duration: "6 Weeks", xp: 400, lang: "JavaScript", file: "ai_endpoint.js",
+        desc: "Ship responsive web applications integrated with streaming AI APIs, real-time databases, authentication, and sleek modern UI.",
+        modules: ["Reactive Frontend Architecture", "Streaming API Integrations", "Auth, State & Edge Caching", "Production UX & Accessibility"],
+        codeSnippet: `async function askAI(prompt) {\n  return { status: 200, reply: \`Streaming answer for: \${prompt}\` };\n}\naskAI("Explain WebSockets").then(console.log);`,
+        simOutput: `>>> HTTP/3 Edge Worker Started\n>>> { status: 200, reply: 'Streaming answer for: Explain WebSockets' }\n>>> TTFB: 38ms`
+      },
+      {
+        id: 20, code: "SWE-02", title: "Rust & High-Speed Systems", category: "Software Dev", difficulty: "Advanced", duration: "8 Weeks", xp: 400, lang: "Rust", file: "main.rs",
+        desc: "Master memory-safe, zero-cost systems programming for blazing-fast AI runtimes, WebAssembly engines, and cloud backends.",
+        modules: ["Ownership, Borrowing & Lifetimes", "Fearless Concurrency & Async", "WebAssembly (WASM) Targets", "Zero-Copy Networking"],
+        codeSnippet: `fn main() {\n    let workers: u32 = 16;\n    let throughput = workers * 25_000;\n    println!("Aether Rust Engine: {} req/sec", throughput);\n}`,
+        simOutput: `>>> cargo run --release\n>>> Compiling aether-engine v0.4.0\n>>> Aether Rust Engine: 400000 req/sec\n>>> Memory safety guarantees: 100% verified`
+      },
+      {
+        id: 21, code: "SWE-03", title: "Cloud-Native & Microservices", category: "Software Dev", difficulty: "Intermediate", duration: "6 Weeks", xp: 400, lang: "YAML", file: "deployment.yaml",
+        desc: "Architect resilient, globally distributed cloud applications with containers, Kubernetes autoscaling, and serverless edge compute.",
+        modules: ["Docker & Container Security", "Kubernetes Orchestration", "Event-Driven Microservices", "Observability & Distributed Tracing"],
+        codeSnippet: `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: aether-ai-gateway\nspec:\n  replicas: 5\n  strategy:\n    type: RollingUpdate`,
+        simOutput: `>>> kubectl apply -f deployment.yaml\n>>> deployment.apps/aether-ai-gateway configured\n>>> Replicas: 5/5 READY | Health: HEALTHY`
+      },
+      {
+        id: 22, code: "SWE-04", title: "Cybersecurity & AI Defense", category: "Software Dev", difficulty: "Intermediate", duration: "6 Weeks", xp: 400, lang: "Python", file: "threat_guard.py",
+        desc: "Protect critical infrastructure with zero-trust architectures, automated anomaly detection, prompt-injection defense, and cryptography.",
+        modules: ["Zero-Trust & Cryptography", "AI Prompt-Injection Defense", "Anomaly Detection Pipelines", "Red Teaming & Incident Response"],
+        codeSnippet: `def scan_payload(text: str):\n    blocked = ["drop table", "ignore previous instructions"]\n    flagged = any(b in text.lower() for b in blocked)\n    return "BLOCKED" if flagged else "SAFE"\n\nprint("Audit:", scan_payload("Hello Aether Academy!"))`,
+        simOutput: `>>> Zero-Trust WAF Active (Ruleset 2026.12)\n>>> Scanning payload: "Hello Aether Academy!"\n>>> Audit: SAFE\n>>> Threat score: 0.01 / 1.00`
+      },
+      {
+        id: 23, code: "SWE-05", title: "Blockchain & Decentralized Web", category: "Software Dev", difficulty: "Intermediate", duration: "5 Weeks", xp: 400, lang: "Solidity", file: "Credential.sol",
+        desc: "Build verifiable digital credentials, smart contracts, zero-knowledge proofs, and decentralized storage systems.",
+        modules: ["Consensus & Cryptography", "Smart Contract Development", "Zero-Knowledge Proofs (ZKP)", "Decentralized Identity (DID)"],
+        codeSnippet: `// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\ncontract AetherBadge {\n    mapping(address => bool) public graduated;\n    function certify(address student) external {\n        graduated[student] = true;\n    }\n}`,
+        simOutput: `>>> Compiled Credential.sol with solc 0.8.24\n>>> Gas estimate: 43,210 units\n>>> Contract verified: Zero critical vulnerabilities`
+      },
+      {
+        id: 24, code: "SWE-06", title: "Automated DevOps & MLOps", category: "Software Dev", difficulty: "Intermediate", duration: "6 Weeks", xp: 400, lang: "YAML", file: "pipeline.yaml",
+        desc: "Automate continuous integration, model versioning, GPU cluster deployment, and live drift monitoring for AI-powered software.",
+        modules: ["CI/CD Pipelines & Testing", "Model Registry & Versioning", "Canary Rollouts & Rollbacks", "Data Drift Monitoring"],
+        codeSnippet: `stages:\n  - test_unit\n  - eval_model_accuracy\n  - deploy_canary\nnotify:\n  channel: "#aether-deploys"`,
+        simOutput: `>>> Running Stage 1: test_unit ... PASSED (1.8s)\n>>> Running Stage 2: eval_model_accuracy ... 98.1% (PASSED)\n>>> Running Stage 3: deploy_canary ... 10% traffic routed\n>>> Pipeline complete.`
+      },
+
+      // === 5. SMARTNESS & FUTURE WORLD ===
+      {
+        id: 25, code: "SMT-01", title: "Algorithmic Thinking & Logic", category: "Smartness & Ethics", difficulty: "Beginner", duration: "5 Weeks", xp: 400, lang: "Python", file: "binary_search.py",
+        desc: "Sharpen your core problem-solving brain with recursion, dynamic programming, graph theory, and Big-O complexity mastery.",
+        modules: ["Decomposition & Patterns", "Recursion & Backtracking", "Graphs & Shortest Paths", "Big-O Performance Thinking"],
+        codeSnippet: `def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target: return mid\n        lo, hi = (mid + 1, hi) if arr[mid] < target else (lo, mid - 1)\n    return -1\n\nprint("Index:", binary_search([2, 5, 8, 12, 16, 23], 16))`,
+        simOutput: `>>> Searching sorted array [2, 5, 8, 12, 16, 23] for 16\n>>> Step 1: mid=2 (val=8 < 16) -> move right\n>>> Step 2: mid=4 (val=16 == 16) -> FOUND\n>>> Index: 4 | Time Complexity: O(log n)`
+      },
+      {
+        id: 26, code: "SMT-02", title: "Data Science & Predictive Analytics", category: "Smartness & Ethics", difficulty: "Beginner", duration: "6 Weeks", xp: 400, lang: "Python", file: "forecast.py",
+        desc: "Transform raw global datasets into clear visual insights, statistical hypotheses, and accurate future-trend forecasts.",
+        modules: ["Exploratory Data Analysis", "Probability & Statistics", "Time-Series Forecasting", "Executive Data Storytelling"],
+        codeSnippet: `growth = [12, 19, 27, 38, 52]\navg_rate = sum(b - a for a, b in zip(growth, growth[1:])) / (len(growth) - 1)\nprint(f"Avg annual adoption boost: +{avg_rate:.1f}%")`,
+        simOutput: `>>> Loading time-series dataset (5 intervals)\n>>> Trend slope: Strongly positive (R^2 = 0.98)\n>>> Avg annual adoption boost: +10.0%\n>>> 2027 Forecast: 66.4%`
+      },
+      {
+        id: 27, code: "SMT-03", title: "Human-AI Collaboration", category: "Smartness & Ethics", difficulty: "Beginner", duration: "4 Weeks", xp: 400, lang: "Markdown", file: "workflow.md",
+        desc: "Amplify creativity, writing, research, and strategic decision-making by pairing human judgment with AI copilots effectively.",
+        modules: ["Delegation & Verification Loops", "Research Synthesis with AI", "Creative Co-Design Methods", "Building Personal AI Workflows"],
+        codeSnippet: `# Human-AI Synergy Loop\n1. Human defines vision & constraints\n2. AI generates 5 structured options\n3. Human critiques & refines edge cases\n4. Joint execution at 10x velocity`,
+        simOutput: `>>> Synergy Workflow Evaluated\n>>> Output Quality Index: 9.6 / 10\n>>> Time Saved vs Manual Baseline: 68%`
+      },
+      {
+        id: 28, code: "SMT-04", title: "AI Ethics, Policy & Safety", category: "Smartness & Ethics", difficulty: "Beginner", duration: "5 Weeks", xp: 400, lang: "JSON", file: "alignment_audit.json",
+        desc: "Ensure AI benefits all of humanity by studying algorithmic fairness, interpretability, alignment safety, and global governance.",
+        modules: ["Bias Detection & Fairness", "AI Alignment & Interpretability", "Privacy & Data Sovereignty", "Global AI Governance Frameworks"],
+        codeSnippet: `{\n  "audit": "fairness_v3",\n  "demographic_parity": 0.97,\n  "explainability_score": 0.94,\n  "human_override": true\n}`,
+        simOutput: `>>> Running Aether Alignment Audit...\n>>> Demographic Parity: 0.97 (PASS)\n>>> Human Override Switch: VERIFIED\n>>> Ethics Certification: APPROVED`
+      },
+      {
+        id: 29, code: "SMT-05", title: "Cognitive Augmentation & Bio-Hacking", category: "Smartness & Ethics", difficulty: "Beginner", duration: "4 Weeks", xp: 400, lang: "Python", file: "focus_protocol.py",
+        desc: "Upgrade your biological brain with evidence-based sleep science, spaced repetition, deep-work routines, and digital minimalism.",
+        modules: ["Memory Palaces & Spaced Repetition", "Ultradian Deep-Work Cycles", "Sleep & Neuroplasticity Science", "Attention Hygiene in the AI Era"],
+        codeSnippet: `blocks = ["09:00 Deep Code", "11:00 Robotics Lab", "14:00 Review"]\nprint(f"Optimized Focus Schedule ({len(blocks)} blocks):", " | ".join(blocks))`,
+        simOutput: `>>> Cognitive Load Optimizer Ready\n>>> Optimized Focus Schedule (3 blocks): 09:00 Deep Code | 11:00 Robotics Lab | 14:00 Review\n>>> Projected retention boost: +34%`
+      },
+      {
+        id: 30, code: "SMT-06", title: "Digital Entrepreneurship & Future Economy", category: "Smartness & Ethics", difficulty: "Intermediate", duration: "6 Weeks", xp: 400, lang: "JavaScript", file: "startup_model.js",
+        desc: "Turn futuristic ideas into high-impact AI products, sustainable SaaS ventures, and global digital ecosystems with lean execution.",
+        modules: ["Identifying AI-Era Opportunities", "Rapid MVP Prototyping", "Unit Economics & Growth Loops", "Leading Hybrid Human-AI Teams"],
+        codeSnippet: `const venture = { users: 1200, arpu: 19, churnPct: 2.1 };\nconst mrr = venture.users * venture.arpu;\nconsole.log(\`Projected MRR: $\${mrr.toLocaleString()} | Churn: \${venture.churnPct}%\`);`,
+        simOutput: `>>> Venture Financial Simulator v2.0\n>>> Projected MRR: $22,800 | Churn: 2.1%\n>>> Runway Status: SUSTAINABLE`
+      }
+    ];
+
+    // === APPLICATION STATE ===
+    const STORAGE_KEY = 'aether_academy_progress_v1';
+    let state = {
+      activeCategory: 'All',
+      searchQuery: '',
+      activeSubjectId: null,
+      activeModalTab: 'overview',
+      completedModules: {} // format: { "1-0": true, "1-1": true }
+    };
+
+    // Load saved progress safely
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state.completedModules = JSON.parse(saved);
+      } catch (e) {
+        state.completedModules = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.completedModules));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    // === XP & RANK CALCULATIONS ===
+    function getXpPerModule() {
+      return 100; // 4 modules x 100 XP = 400 XP per subject (12,000 total XP)
+    }
+
+    function calculateStats() {
+      const xpPerMod = getXpPerModule();
+      const totalModules = SUBJECTS.length * 4;
+      const maxXp = totalModules * xpPerMod;
+      let completedCount = 0;
+      let masteredSubjects = 0;
+      const categoryCounts = {};
+
+      SUBJECTS.forEach(sub => {
+        if (!categoryCounts[sub.category]) {
+          categoryCounts[sub.category] = { done: 0, total: 0 };
+        }
+        let subDone = 0;
+        sub.modules.forEach((_, idx) => {
+          categoryCounts[sub.category].total++;
+          if (state.completedModules[`${sub.id}-${idx}`]) {
+            completedCount++;
+            subDone++;
+            categoryCounts[sub.category].done++;
+          }
+        });
+        if (subDone === sub.modules.length) masteredSubjects++;
+      });
+
+      const totalXp = completedCount * xpPerMod;
+      const pct = Math.round((totalXp / maxXp) * 100);
+
+      // Determine current rank and next rank
+      let currentRank = RANKS[0];
+      let nextRank = RANKS[1] || null;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (totalXp >= RANKS[i].minXp) {
+          currentRank = RANKS[i];
+          nextRank = RANKS[i + 1] || null;
+        }
+      }
+
+      return { totalXp, maxXp, completedCount, totalModules, masteredSubjects, pct, currentRank, nextRank, categoryCounts };
+    }
+
+    // === RENDER UI UPDATES ===
+    function updateProgressUI() {
+      const stats = calculateStats();
+
+      // Header & Mobile Badge
+      document.getElementById('headerRank').textContent = stats.currentRank.name;
+      document.getElementById('headerXpText').textContent = `${stats.totalXp.toLocaleString()} XP`;
+      document.getElementById('mobileXpText').textContent = `${stats.totalXp.toLocaleString()} XP`;
+      document.getElementById('headerXpBar').style.width = `${stats.pct}%`;
+      document.getElementById('heroCompletedCount').textContent = `${stats.pct}%`;
+
+      // Dashboard
+      document.getElementById('dashRank').textContent = stats.currentRank.name;
+      document.getElementById('dashNextRank').textContent = stats.nextRank
+        ? `Next: ${stats.nextRank.name} (${stats.nextRank.minXp.toLocaleString()} XP)`
+        : 'Maximum Rank Achieved!';
+      document.getElementById('dashTotalXp').textContent = stats.totalXp.toLocaleString();
+      document.getElementById('dashMaxXp').textContent = `/ ${stats.maxXp.toLocaleString()} XP`;
+      document.getElementById('dashXpBar').style.width = `${stats.pct}%`;
+      document.getElementById('dashCompletedModules').textContent = stats.completedCount;
+      document.getElementById('dashCompletedSubjects').textContent = `${stats.masteredSubjects} of 30 subjects fully mastered`;
+
+      // Category progress bars
+      const catGrid = document.getElementById('categoryProgressGrid');
+      catGrid.innerHTML = Object.entries(stats.categoryCounts).map(([cat, data]) => {
+        const p = Math.round((data.done / data.total) * 100);
+        const meta = CATEGORY_META[cat] || CATEGORY_META["All"];
+        return `
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-3.5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-slate-200 truncate">${cat}</span>
+              <span class="text-[11px] font-mono text-slate-400">${data.done}/${data.total}</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full ${meta.barColor} rounded-full transition-all duration-500" style="width: ${p}%;"></div>
+            </div>
+            <div class="text-[10px] text-slate-500 mt-1.5 font-mono">${p}% complete</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCategoryTabs() {
+      const tabsEl = document.getElementById('categoryTabs');
+      const cats = Object.keys(CATEGORY_META);
+      tabsEl.innerHTML = cats.map(cat => {
+        const active = state.activeCategory === cat;
+        const label = CATEGORY_META[cat].label;
+        const cls = active
+          ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/60 shadow-lg shadow-cyan-500/15'
+          : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-600';
+        return `
+          <button onclick="setCategory('${cat}')" class="whitespace-nowrap px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition ${cls}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSubjectsGrid() {
+      const grid = document.getElementById('subjectsGrid');
+      const empty = document.getElementById('emptyState');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = SUBJECTS.filter(sub => {
+        const matchCat = state.activeCategory === 'All' || sub.category === state.activeCategory;
+        const matchQ = !q ||
+          sub.title.toLowerCase().includes(q) ||
+          sub.code.toLowerCase().includes(q) ||
+          sub.category.toLowerCase().includes(q) ||
+          sub.lang.toLowerCase().includes(q) ||
+          sub.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('resultsCount').textContent = `Showing ${filtered.length} of 30 subjects`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(sub => {
+        const meta = CATEGORY_META[sub.category];
+        const doneCount = sub.modules.filter((_, idx) => state.completedModules[`${sub.id}-${idx}`]).length;
+        const pct = Math.round((doneCount / sub.modules.length) * 100);
+        const isMastered = doneCount === sub.modules.length;
+
+        return `
+          <article onclick="openSubject(${sub.id})" class="subject-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <!-- Top badges -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${meta.badgeClass}">
+                  ${sub.category}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 font-mono text-[10px]">${sub.lang}</span>
+                  <span class="text-[11px] font-mono text-slate-500">${sub.code}</span>
+                </div>
+              </div>
+
+              <!-- Title & Description -->
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition leading-snug">
+                ${sub.id}. ${sub.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                ${sub.desc}
+              </p>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-5 pt-4 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px] mb-2">
+                <span class="text-slate-400">${sub.difficulty} • ${sub.duration}</span>
+                <span class="font-mono font-semibold ${isMastered ? 'text-emerald-400' : 'text-cyan-400'}">
+                  ${isMastered ? 'MASTERED' : `${doneCount}/4 modules`}
+                </span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full xp-bar-fill rounded-full" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // === FILTERS & SEARCH ===
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      renderCategoryTabs();
+      renderSubjectsGrid();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderSubjectsGrid();
+    }
+
+    // === DASHBOARD TOGGLE ===
+    function toggleDashboard() {
+      const panel = document.getElementById('dashboardPanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function resetProgress() {
+      state.completedModules = {};
+      saveProgress();
+      updateProgressUI();
+      renderSubjectsGrid();
+      if (state.activeSubjectId) renderModalSyllabus();
+      showToast('All XP progress has been reset.');
+    }
+
+    // === SYNTAX HIGHLIGHTER (Lightweight & Safe) ===
+    function highlightCode(raw) {
+      let esc = raw
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      // Highlight comments first
+      esc = esc.replace(/(#.*$|\/\/.*$)/gm, '<span class="tok-cmt">$1</span>');
+      // Strings
+      esc = esc.replace(/(&quot;.*?&quot;|".*?"|'.*?'|`.*?`)/g, '<span class="tok-str">$1</span>');
+      // Keywords
+      esc = esc.replace(/\b(def|class|return|import|from|for|in|if|else|fn|let|main|const|async|await|function|contract|mapping|pragma|solidity|public|external|true|false|True|False|None|std|int|double|include|print)\b/g, '<span class="tok-kw">$1</span>');
+      // Numbers
+      esc = esc.replace(/\b(\d+(\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+      return esc;
+    }
+
+    // === MODAL INTERACTIONS ===
+    function openSubject(id) {
+      const sub = SUBJECTS.find(s => s.id === id);
+      if (!sub) return;
+      state.activeSubjectId = id;
+
+      const meta = CATEGORY_META[sub.category];
+      document.getElementById('modalCode').textContent = sub.code;
+      const catEl = document.getElementById('modalCategory');
+      catEl.textContent = sub.category;
+      catEl.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${meta.badgeClass}`;
+      document.getElementById('modalDifficulty').textContent = sub.difficulty;
+      document.getElementById('modalDuration').querySelector('span').textContent = sub.duration;
+      document.getElementById('modalTitle').textContent = `${sub.id}. ${sub.title}`;
+      document.getElementById('modalDescription').textContent = sub.desc;
+
+      // Code preview tab content
+      document.getElementById('modalCodeLang').textContent = sub.lang;
+      document.getElementById('modalFilename').textContent = sub.file;
+      document.getElementById('modalCodeBlock').innerHTML = highlightCode(sub.codeSnippet);
+      document.getElementById('terminalStatus').textContent = 'Idle — click Run Preview';
+      document.getElementById('modalTerminalOutput').textContent = 'Ready to simulate execution. Press "Run Preview" to see live output.';
+
+      renderModalSyllabus();
+      switchModalTab('overview');
+      document.getElementById('subjectModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('subjectModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      state.activeSubjectId = null;
+    }
+
+    function switchModalTab(tab) {
+      state.activeModalTab = tab;
+      const isOverview = tab === 'overview';
+      document.getElementById('modalOverviewTab').classList.toggle('hidden', !isOverview);
+      document.getElementById('modalCodeTab').classList.toggle('hidden', isOverview);
+
+      const ovBtn = document.getElementById('tabOverviewBtn');
+      const codeBtn = document.getElementById('tabCodeBtn');
+      ovBtn.className = `px-4 py-2.5 text-sm font-semibold border-b-2 transition ${isOverview ? 'border-cyan-400 text-cyan-300' : 'border-transparent text-slate-400 hover:text-slate-200'}`;
+      codeBtn.className = `px-4 py-2.5 text-sm font-semibold border-b-2 transition flex items-center gap-2 ${!isOverview ? 'border-cyan-400 text-cyan-300' : 'border-transparent text-slate-400 hover:text-slate-200'}`;
+    }
+
+    function renderModalSyllabus() {
+      const sub = SUBJECTS.find(s => s.id === state.activeSubjectId);
+      if (!sub) return;
+      const xpPerMod = getXpPerModule();
+      let done = 0;
+
+      const listHtml = sub.modules.map((mod, idx) => {
+        const key = `${sub.id}-${idx}`;
+        const checked = !!state.completedModules[key];
+        if (checked) done++;
+        return `
+          <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${
+            checked
+              ? 'bg-emerald-500/10 border-emerald-500/35 text-white'
+              : 'bg-slate-900/70 border-slate-800 hover:border-slate-600 text-slate-300'
+          }">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleModule(${sub.id}, ${idx})"
+                class="w-4 h-4 rounded accent-emerald-400 cursor-pointer shrink-0" />
+              <span class="text-sm font-medium ${checked ? 'line-through text-slate-400' : 'text-slate-100'}">${idx + 1}. ${mod}</span>
+            </div>
+            <span class="text-xs font-mono shrink-0 ${checked ? 'text-emerald-400' : 'text-cyan-400'}">+${xpPerMod} XP</span>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('modalSyllabusList').innerHTML = listHtml;
+      const pct = Math.round((done / sub.modules.length) * 100);
+      document.getElementById('modalXpSummary').textContent = `${done * xpPerMod} / ${sub.xp} XP`;
+      document.getElementById('modalProgressPct').textContent = `${pct}%`;
+      document.getElementById('modalProgressBar').style.width = `${pct}%`;
+    }
+
+    function toggleModule(subjectId, moduleIdx) {
+      const key = `${subjectId}-${moduleIdx}`;
+      const wasDone = !!state.completedModules[key];
+      if (wasDone) {
+        delete state.completedModules[key];
+      } else {
+        state.completedModules[key] = true;
+        showToast(`+100 Smartness XP earned!`);
+      }
+      saveProgress();
+      renderModalSyllabus();
+      updateProgressUI();
+      renderSubjectsGrid();
+    }
+
+    function runCodePreview() {
+      const sub = SUBJECTS.find(s => s.id === state.activeSubjectId);
+      if (!sub) return;
+      const term = document.getElementById('modalTerminalOutput');
+      const status = document.getElementById('terminalStatus');
+      status.textContent = 'Running...';
+      status.className = 'text-[11px] font-mono text-amber-400';
+      term.textContent = '>>> Compiling & executing in Aether Sandbox...\n';
+
+      setTimeout(() => {
+        term.textContent = sub.simOutput;
+        status.textContent = 'Completed (0 errors)';
+        status.className = 'text-[11px] font-mono text-emerald-400';
+      }, 420);
+    }
+
+    // Safe Clipboard Copy using document.execCommand('copy')
+    function copyStarterCode() {
+      const sub = SUBJECTS.find(s => s.id === state.activeSubjectId);
+      if (!sub) return;
+      const ta = document.createElement('textarea');
+      ta.value = sub.codeSnippet;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copyBtnText').textContent = 'Copied!';
+        showToast('Starter code copied to clipboard.');
+        setTimeout(() => {
+          document.getElementById('copyBtnText').textContent = 'Copy Code';
+        }, 1600);
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // Event Listeners
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !e.target.value);
+      renderSubjectsGrid();
+    });
+
+    document.getElementById('subjectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'subjectModal') closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.activeSubjectId) closeModal();
+    });
+
+    // Boot App
+    loadProgress();
+    renderCategoryTabs();
+    renderSubjectsGrid();
+    updateProgressUI();
+  </script>
+</body>
+</html>
